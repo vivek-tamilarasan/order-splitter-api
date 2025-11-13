@@ -1,10 +1,10 @@
-import { registerDecorator, ValidationOptions } from 'class-validator';
-import { APP_CONSTANTS } from '../../../common/constants/app.constants';
+import { registerDecorator, ValidationOptions } from "class-validator";
+import { APP_CONSTANTS } from "../../../common/constants/app.constants";
 
 export function ValidatePortfolioWeight(validationOptions?: ValidationOptions) {
   return function (object: object, propertyName: string) {
     registerDecorator({
-      name: 'validatePortfolioWeight',
+      name: "validatePortfolioWeight",
       target: object.constructor,
       propertyName: propertyName,
       options: validationOptions,

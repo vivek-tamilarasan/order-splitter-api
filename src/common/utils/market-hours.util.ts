@@ -1,4 +1,4 @@
-import { toZonedTime, fromZonedTime } from 'date-fns-tz';
+import { toZonedTime, fromZonedTime } from "date-fns-tz";
 import {
   addDays,
   setHours,
@@ -9,8 +9,8 @@ import {
   isAfter,
   isBefore,
   isEqual,
-} from 'date-fns';
-import { APP_CONSTANTS } from '../constants/app.constants';
+} from "date-fns";
+import { APP_CONSTANTS } from "../constants/app.constants";
 
 export class MarketHoursUtil {
   static isMarketOpen(date: Date = new Date()): boolean {
@@ -34,7 +34,8 @@ export class MarketHoursUtil {
     );
 
     return (
-      (isAfter(etDate, marketOpen) || isEqual(etDate, marketOpen)) && isBefore(etDate, marketClose)
+      (isAfter(etDate, marketOpen) || isEqual(etDate, marketOpen)) &&
+      isBefore(etDate, marketClose)
     );
   }
 
@@ -69,7 +70,11 @@ export class MarketHoursUtil {
     return APP_CONSTANTS.MARKET_DAYS.includes(dayOfWeek);
   }
 
-  private static createMarketTime(date: Date, hour: number, minute: number): Date {
+  private static createMarketTime(
+    date: Date,
+    hour: number,
+    minute: number,
+  ): Date {
     let result = setHours(date, hour);
     result = setMinutes(result, minute);
     result = setSeconds(result, 0);

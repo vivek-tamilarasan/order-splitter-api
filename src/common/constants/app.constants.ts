@@ -1,5 +1,5 @@
 export const APP_CONSTANTS = {
-  MARKET_TIMEZONE: 'America/New_York', // US Eastern Time
+  MARKET_TIMEZONE: "America/New_York", // US Eastern Time
 
   // Market hours: 9:30 AM - 4:00 PM ET
   MARKET_OPEN_HOUR: 9,
@@ -13,12 +13,12 @@ export const APP_CONSTANTS = {
 };
 
 export enum OrderType {
-  BUY = 'BUY',
-  SELL = 'SELL',
+  BUY = "BUY",
+  SELL = "SELL",
 }
 
 export enum OrderStatus {
-  PENDING = 'PENDING',
-  EXECUTED = 'EXECUTED',
-  SCHEDULED = 'SCHEDULED',
+  PENDING = "PENDING",
+  EXECUTED = "EXECUTED",
+  SCHEDULED = "SCHEDULED",
 }

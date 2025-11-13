@@ -1,5 +1,5 @@
-import { Injectable } from '@nestjs/common';
-import { envConfig } from './env.config';
+import { Injectable } from "@nestjs/common";
+import { envConfig } from "./env.config";
 
 @Injectable()
 export class AppConfig {
@@ -20,10 +20,10 @@ export class AppConfig {
   }
 
   isProduction(): boolean {
-    return envConfig.nodeEnv === 'production';
+    return envConfig.nodeEnv === "production";
   }
 
   isDevelopment(): boolean {
-    return envConfig.nodeEnv === 'development';
+    return envConfig.nodeEnv === "development";
   }
 }

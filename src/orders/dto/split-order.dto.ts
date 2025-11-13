@@ -1,8 +1,15 @@
-import { IsEnum, IsNumber, IsArray, ValidateNested, ArrayMinSize, Min } from 'class-validator';
-import { Type } from 'class-transformer';
-import { OrderType } from '../../common/constants/app.constants';
-import { StockDto } from './stock.dto';
-import { ValidatePortfolioWeight } from './validators/portfolio-weight.validator';
+import {
+  IsEnum,
+  IsNumber,
+  IsArray,
+  ValidateNested,
+  ArrayMinSize,
+  Min,
+} from "class-validator";
+import { Type } from "class-transformer";
+import { OrderType } from "../../common/constants/app.constants";
+import { StockDto } from "./stock.dto";
+import { ValidatePortfolioWeight } from "./validators/portfolio-weight.validator";
 
 export class SplitOrderDto {
   @IsEnum(OrderType)

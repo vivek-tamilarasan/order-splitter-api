@@ -1,14 +1,19 @@
-import 'dotenv/config';
-import { NestFactory } from '@nestjs/core';
-import { ValidationPipe, Logger } from '@nestjs/common';
-import { AppModule } from './app.module';
-import { envConfig, validateEnvConfig } from './common/config/env.config';
+import "dotenv/config";
+import { NestFactory } from "@nestjs/core";
+import { ValidationPipe, Logger } from "@nestjs/common";
+import { AppModule } from "./app.module";
+import { envConfig, validateEnvConfig } from "./common/config/env.config";
 
 async function bootstrap() {
   validateEnvConfig();
 
-  const logger = new Logger('Bootstrap');
-  const logLevel = envConfig.logLevel as 'log' | 'error' | 'warn' | 'debug' | 'verbose';
+  const logger = new Logger("Bootstrap");
+  const logLevel = envConfig.logLevel as
+    | "log"
+    | "error"
+    | "warn"
+    | "debug"
+    | "verbose";
   const app = await NestFactory.create(AppModule, {
     logger: [logLevel],
   });

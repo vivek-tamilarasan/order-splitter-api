@@ -1,10 +1,10 @@
-import { Injectable } from '@nestjs/common';
-import { v4 as uuidv4 } from 'uuid';
-import { Order } from '../interfaces/order.interface';
-import { OrderSplitterService } from './order-splitter.service';
-import { MarketHoursUtil } from '../../common/utils/market-hours.util';
-import { OrderStatus, OrderType } from '../../common/constants/app.constants';
-import { StockDto } from '../dto/stock.dto';
+import { Injectable } from "@nestjs/common";
+import { v4 as uuidv4 } from "uuid";
+import { Order } from "../interfaces/order.interface";
+import { OrderSplitterService } from "./order-splitter.service";
+import { MarketHoursUtil } from "../../common/utils/market-hours.util";
+import { OrderStatus, OrderType } from "../../common/constants/app.constants";
+import { StockDto } from "../dto/stock.dto";
 
 @Injectable()
 export class OrderService {
@@ -71,6 +71,6 @@ export class OrderService {
   }
 
   findOne(id: string): Order | undefined {
-    return this.orders.find(order => order.id === id);
+    return this.orders.find((order) => order.id === id);
   }
 }

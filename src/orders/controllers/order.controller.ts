@@ -1,15 +1,23 @@
-import { Controller, Get, Post, Body, Query, Req, ValidationPipe } from '@nestjs/common';
-import type { Request } from 'express';
-import { OrderService } from '../services/order.service';
-import { SplitOrderDto } from '../dto/split-order.dto';
-import { CreateOrderDto } from '../dto/create-order.dto';
-import { PaginationQueryDto } from '../dto/pagination-query.dto';
+import {
+  Controller,
+  Get,
+  Post,
+  Body,
+  Query,
+  Req,
+  ValidationPipe,
+} from "@nestjs/common";
+import type { Request } from "express";
+import { OrderService } from "../services/order.service";
+import { SplitOrderDto } from "../dto/split-order.dto";
+import { CreateOrderDto } from "../dto/create-order.dto";
+import { PaginationQueryDto } from "../dto/pagination-query.dto";
 
-@Controller('orders')
+@Controller("orders")
 export class OrderController {
   constructor(private readonly orderService: OrderService) {}
 
-  @Post('split')
+  @Post("split")
   split(@Body(ValidationPipe) splitOrderDto: SplitOrderDto) {
     return this.orderService.calculateSplit(
       splitOrderDto.type,
@@ -19,8 +27,11 @@ export class OrderController {
   }
 
   @Post()
-  create(@Body(ValidationPipe) createOrderDto: CreateOrderDto, @Req() request: Request) {
-    const requestId = request['requestId'] as string | undefined;
+  create(
+    @Body(ValidationPipe) createOrderDto: CreateOrderDto,
+    @Req() request: Request,
+  ) {
+    const requestId = request["requestId"] as string | undefined;
     return this.orderService.createOrder(
       createOrderDto.type,
       createOrderDto.totalAmount,
@@ -31,6 +42,9 @@ export class OrderController {
 
   @Get()
   findAll(@Query(ValidationPipe) paginationQuery: PaginationQueryDto) {
-    return this.orderService.findAll(paginationQuery.page, paginationQuery.limit);
+    return this.orderService.findAll(
+      paginationQuery.page,
+      paginationQuery.limit,
+    );
   }
 }

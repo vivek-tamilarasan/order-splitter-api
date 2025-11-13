@@ -1,5 +1,5 @@
-import { OrderType, OrderStatus } from '../../common/constants/app.constants';
-import { StockAllocation } from './portfolio.interface';
+import { OrderType, OrderStatus } from "../../common/constants/app.constants";
+import { StockAllocation } from "./portfolio.interface";
 
 export interface Order {
   id: string;

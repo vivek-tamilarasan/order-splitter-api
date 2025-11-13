@@ -1,7 +1,7 @@
-import { Injectable } from '@nestjs/common';
-import { AppConfig } from '../../common/config/app.config';
-import { StockAllocation } from '../interfaces/portfolio.interface';
-import { StockDto } from '../dto/stock.dto';
+import { Injectable } from "@nestjs/common";
+import { AppConfig } from "../../common/config/app.config";
+import { StockAllocation } from "../interfaces/portfolio.interface";
+import { StockDto } from "../dto/stock.dto";
 
 @Injectable()
 export class OrderSplitterService {
@@ -11,10 +11,14 @@ export class OrderSplitterService {
     const decimalPrecision = this.appConfig.getDecimalPrecision();
     const defaultPrice = this.appConfig.getDefaultStockPrice();
 
-    return portfolio.map(stock => {
+    return portfolio.map((stock) => {
       const price = stock.price ?? defaultPrice;
       const allocation = (totalAmount * stock.weight) / 100;
-      const quantity = this.calculateQuantity(allocation, price, decimalPrecision);
+      const quantity = this.calculateQuantity(
+        allocation,
+        price,
+        decimalPrecision,
+      );
 
       return {
         symbol: stock.symbol,
@@ -26,7 +30,11 @@ export class OrderSplitterService {
     });
   }
 
-  private calculateQuantity(amount: number, price: number, precision: number): number {
+  private calculateQuantity(
+    amount: number,
+    price: number,
+    precision: number,
+  ): number {
     const quantity = amount / price;
     return parseFloat(quantity.toFixed(precision));
   }
