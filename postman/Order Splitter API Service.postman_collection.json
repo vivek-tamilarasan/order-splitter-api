@@ -1,0 +1,929 @@
+{
+	"info": {
+		"_postman_id": "e4adac4f-8e7a-46d0-9b93-6cd8d9db9169",
+		"name": "Order Splitter API Service",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "31012376",
+		"_collection_link": "https://winter-water-477248.postman.co/workspace/My-Workspace~f5f77612-385a-4a7a-87a1-9e4fb776aa50/collection/31012376-e4adac4f-8e7a-46d0-9b93-6cd8d9db9169?action=share&source=collection_link&creator=31012376"
+	},
+	"item": [
+		{
+			"name": "Order",
+			"item": [
+				{
+					"name": "Order Preview - Default Price",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"type\": \"BUY\",\n    \"totalAmount\": 10000,\n    \"portfolio\": [\n        {\n            \"symbol\": \"AAPL\",\n            \"weight\": 30\n        },\n        {\n            \"symbol\": \"TSLA\",\n            \"weight\": 70\n        }\n    ]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/orders/split",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"orders",
+								"split"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "Success Request - Pending",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"type\": \"BUY\",\n    \"totalAmount\": 10000,\n    \"portfolio\": [\n        {\n            \"symbol\": \"AAPL\",\n            \"weight\": 30\n        },\n        {\n            \"symbol\": \"TSLA\",\n            \"weight\": 70\n        }\n    ]\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseURL}}/orders/split",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"orders",
+										"split"
+									]
+								}
+							},
+							"status": "Created",
+							"code": 201,
+							"_postman_previewlanguage": "Text",
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "X-Request-ID",
+									"value": "bbea63a4-7343-4159-a850-7ec516c8e18e"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "252"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"fc-ZqJMRzeSVay3uxv8E9fQgu4Dgdw\""
+								},
+								{
+									"key": "Date",
+									"value": "Thu, 13 Nov 2025 15:09:28 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"type\": \"BUY\",\n    \"totalAmount\": 10000,\n    \"allocations\": [\n        {\n            \"symbol\": \"AAPL\",\n            \"weight\": 30,\n            \"amount\": 3000,\n            \"quantity\": 30,\n            \"price\": 100\n        },\n        {\n            \"symbol\": \"TSLA\",\n            \"weight\": 70,\n            \"amount\": 7000,\n            \"quantity\": 70,\n            \"price\": 100\n        }\n    ],\n    \"executionTime\": \"2025-11-13T15:09:28.033Z\",\n    \"status\": \"PENDING\"\n}"
+						},
+						{
+							"name": "Success Request - Scheduled",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"type\": \"BUY\",\n    \"totalAmount\": 100,\n    \"portfolio\": [\n        {\n            \"symbol\": \"AAPL\",\n            \"weight\": 60\n        },\n        {\n            \"symbol\": \"TSLA\",\n            \"weight\": 40\n        }\n    ]\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:3000/orders/split",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "3000",
+									"path": [
+										"orders",
+										"split"
+									]
+								}
+							},
+							"status": "Created",
+							"code": 201,
+							"_postman_previewlanguage": "Text",
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "X-Request-ID",
+									"value": "c1409e93-607e-4f5c-a0eb-5b7c08d9f9a0"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "250"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"fa-yrakUjhYKtGtD+aaB99zntPNQg4\""
+								},
+								{
+									"key": "Date",
+									"value": "Thu, 13 Nov 2025 01:10:19 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"type\": \"BUY\",\n    \"totalAmount\": 100,\n    \"allocations\": [\n        {\n            \"symbol\": \"AAPL\",\n            \"weight\": 60,\n            \"amount\": 60,\n            \"quantity\": 0.6,\n            \"price\": 100\n        },\n        {\n            \"symbol\": \"TSLA\",\n            \"weight\": 40,\n            \"amount\": 40,\n            \"quantity\": 0.4,\n            \"price\": 100\n        }\n    ],\n    \"executionTime\": \"2025-11-13T14:30:00.000Z\",\n    \"status\": \"SCHEDULED\"\n}"
+						},
+						{
+							"name": "Success Request - Scheduled Multiple",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"type\": \"BUY\",\n    \"totalAmount\": 10000,\n    \"portfolio\": [\n      {\n        \"symbol\": \"AAPL\",\n        \"weight\": 50,\n        \"price\": 173.45\n      },\n      {\n        \"symbol\": \"GOOGL\",\n        \"weight\": 30,\n        \"price\": 142.87\n      },\n      {\n        \"symbol\": \"MSFT\",\n        \"weight\": 20,\n        \"price\": 378.91\n      }\n    ]\n  }",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseURL}}/orders/split",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"orders",
+										"split"
+									]
+								}
+							},
+							"status": "Created",
+							"code": 201,
+							"_postman_previewlanguage": null,
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "X-Request-ID",
+									"value": "c3255d7c-6584-4d45-b8bd-87b46ff3ed40"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "360"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"168-8v2SHPjb+WgxWN+SqYAvPVADpdg\""
+								},
+								{
+									"key": "Date",
+									"value": "Thu, 13 Nov 2025 05:04:30 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"type\": \"BUY\",\n    \"totalAmount\": 10000,\n    \"allocations\": [\n        {\n            \"symbol\": \"AAPL\",\n            \"weight\": 50,\n            \"amount\": 5000,\n            \"quantity\": 28.82675123,\n            \"price\": 173.45\n        },\n        {\n            \"symbol\": \"GOOGL\",\n            \"weight\": 30,\n            \"amount\": 3000,\n            \"quantity\": 20.99811017,\n            \"price\": 142.87\n        },\n        {\n            \"symbol\": \"MSFT\",\n            \"weight\": 20,\n            \"amount\": 2000,\n            \"quantity\": 5.27829828,\n            \"price\": 378.91\n        }\n    ],\n    \"executionTime\": \"2025-11-13T14:30:00.000Z\",\n    \"status\": \"SCHEDULED\"\n}"
+						},
+						{
+							"name": "Bad Request",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseURL}}/orders/split",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"orders",
+										"split"
+									]
+								}
+							},
+							"status": "Bad Request",
+							"code": 400,
+							"_postman_previewlanguage": "Text",
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "X-Request-ID",
+									"value": "987a0d25-7e60-48b8-a90a-c3113544804e"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "329"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"149-hO02+CqN7tItQIk+8OE1XEFQNXM\""
+								},
+								{
+									"key": "Date",
+									"value": "Thu, 13 Nov 2025 03:55:10 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"message\": [\n        \"type must be one of the following values: BUY, SELL\",\n        \"totalAmount must not be less than 0.01\",\n        \"totalAmount must be a number conforming to the specified constraints\",\n        \"Portfolio weights must sum to 100%\",\n        \"portfolio must contain at least 1 elements\",\n        \"portfolio must be an array\"\n    ],\n    \"error\": \"Bad Request\",\n    \"statusCode\": 400\n}"
+						}
+					]
+				},
+				{
+					"name": "Order Execute - Default Price",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"type\": \"BUY\",\n    \"totalAmount\": 10000,\n    \"portfolio\": [\n        {\n            \"symbol\": \"AAPL\",\n            \"weight\": 30\n        },\n        {\n            \"symbol\": \"TSLA\",\n            \"weight\": 70\n        }\n    ]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/orders/",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"orders",
+								""
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "Success Request - Executed",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"type\": \"BUY\",\n    \"totalAmount\": 10000,\n    \"portfolio\": [\n        {\n            \"symbol\": \"AAPL\",\n            \"weight\": 30\n        },\n        {\n            \"symbol\": \"TSLA\",\n            \"weight\": 70\n        }\n    ]\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseURL}}/orders/",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"orders",
+										""
+									]
+								}
+							},
+							"status": "Created",
+							"code": 201,
+							"_postman_previewlanguage": "Text",
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "X-Request-ID",
+									"value": "bfe13a04-9e31-42d0-b6b1-5edbf380b1c3"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "387"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"183-fvShWbM7oSq9/wBYsAGW0E3fNNk\""
+								},
+								{
+									"key": "Date",
+									"value": "Thu, 13 Nov 2025 15:13:17 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"id\": \"585d97a9-35cd-486c-8232-ae1f0f04f6e4\",\n    \"type\": \"BUY\",\n    \"totalAmount\": 10000,\n    \"allocations\": [\n        {\n            \"symbol\": \"AAPL\",\n            \"weight\": 30,\n            \"amount\": 3000,\n            \"quantity\": 30,\n            \"price\": 100\n        },\n        {\n            \"symbol\": \"TSLA\",\n            \"weight\": 70,\n            \"amount\": 7000,\n            \"quantity\": 70,\n            \"price\": 100\n        }\n    ],\n    \"executionTime\": \"2025-11-13T15:13:17.612Z\",\n    \"status\": \"EXECUTED\",\n    \"createdAt\": \"2025-11-13T15:13:17.612Z\",\n    \"requestId\": \"bfe13a04-9e31-42d0-b6b1-5edbf380b1c3\"\n}"
+						},
+						{
+							"name": "Success Request - Scheduled",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"type\": \"BUY\",\n    \"totalAmount\": 100,\n    \"portfolio\": [\n        {\n            \"symbol\": \"AAPL\",\n            \"weight\": 30\n        },\n        {\n            \"symbol\": \"TSLA\",\n            \"weight\": 70\n        }\n    ]\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:3000/orders/",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "3000",
+									"path": [
+										"orders",
+										""
+									]
+								}
+							},
+							"status": "Created",
+							"code": 201,
+							"_postman_previewlanguage": "Text",
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "X-Request-ID",
+									"value": "dfa28174-b751-4334-8835-d6ed6cd4a22b"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "384"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"180-l9Fn8qdMv9ifpHrlF0YE48OY4oI\""
+								},
+								{
+									"key": "Date",
+									"value": "Thu, 13 Nov 2025 03:29:51 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"id\": \"5bdb6965-90b8-48ab-bd77-989c3e66ceaf\",\n    \"type\": \"BUY\",\n    \"totalAmount\": 100,\n    \"allocations\": [\n        {\n            \"symbol\": \"AAPL\",\n            \"weight\": 60,\n            \"amount\": 60,\n            \"quantity\": 0.6,\n            \"price\": 100\n        },\n        {\n            \"symbol\": \"TSLA\",\n            \"weight\": 40,\n            \"amount\": 40,\n            \"quantity\": 0.4,\n            \"price\": 100\n        }\n    ],\n    \"executionTime\": \"2025-11-13T14:30:00.000Z\",\n    \"status\": \"SCHEDULED\",\n    \"createdAt\": \"2025-11-13T03:29:51.950Z\",\n    \"requestId\": \"dfa28174-b751-4334-8835-d6ed6cd4a22b\"\n}"
+						},
+						{
+							"name": "Success Request - Scheduled Multiple",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"type\": \"BUY\",\n    \"totalAmount\": 10000,\n    \"portfolio\": [\n      {\n        \"symbol\": \"AAPL\",\n        \"weight\": 50,\n        \"price\": 173.45\n      },\n      {\n        \"symbol\": \"GOOGL\",\n        \"weight\": 30,\n        \"price\": 142.87\n      },\n      {\n        \"symbol\": \"MSFT\",\n        \"weight\": 20,\n        \"price\": 378.91\n      }\n    ]\n  }",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseURL}}/orders/",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"orders",
+										""
+									]
+								}
+							},
+							"status": "Created",
+							"code": 201,
+							"_postman_previewlanguage": null,
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "X-Request-ID",
+									"value": "f35b17fb-0340-4384-8189-18117c529200"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "494"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"1ee-fgM2iXAb9CvMHOjknuSM7zXIb4M\""
+								},
+								{
+									"key": "Date",
+									"value": "Thu, 13 Nov 2025 05:03:44 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"id\": \"6ef6950d-ef67-4da2-ac4b-819337dd4626\",\n    \"type\": \"BUY\",\n    \"totalAmount\": 10000,\n    \"allocations\": [\n        {\n            \"symbol\": \"AAPL\",\n            \"weight\": 50,\n            \"amount\": 5000,\n            \"quantity\": 28.82675123,\n            \"price\": 173.45\n        },\n        {\n            \"symbol\": \"GOOGL\",\n            \"weight\": 30,\n            \"amount\": 3000,\n            \"quantity\": 20.99811017,\n            \"price\": 142.87\n        },\n        {\n            \"symbol\": \"MSFT\",\n            \"weight\": 20,\n            \"amount\": 2000,\n            \"quantity\": 5.27829828,\n            \"price\": 378.91\n        }\n    ],\n    \"executionTime\": \"2025-11-13T14:30:00.000Z\",\n    \"status\": \"SCHEDULED\",\n    \"createdAt\": \"2025-11-13T05:03:44.192Z\",\n    \"requestId\": \"f35b17fb-0340-4384-8189-18117c529200\"\n}"
+						}
+					]
+				},
+				{
+					"name": "Order Preview - Provider Price",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"type\": \"BUY\",\n    \"totalAmount\": 1000,\n    \"portfolio\": [\n        {\n            \"symbol\": \"AAPL\",\n            \"weight\": 50,\n            \"price\": 150\n        },\n        {\n            \"symbol\": \"TSLA\",\n            \"weight\": 50,\n            \"price\": 200\n        }\n    ]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/orders/split",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"orders",
+								"split"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "Success Request",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"type\": \"BUY\",\n    \"totalAmount\": 1000,\n    \"portfolio\": [\n        {\n            \"symbol\": \"AAPL\",\n            \"weight\": 50,\n            \"price\": 150\n        },\n        {\n            \"symbol\": \"TSLA\",\n            \"weight\": 50,\n            \"price\": 200\n        }\n    ]\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseURL}}/orders/split",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"orders",
+										"split"
+									]
+								}
+							},
+							"status": "Created",
+							"code": 201,
+							"_postman_previewlanguage": "Text",
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "X-Request-ID",
+									"value": "9acc5e82-7934-4bda-806a-e2ce99a7118c"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "253"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"fd-EtmKAmfuocgFZFe0O+d9RwtRMFI\""
+								},
+								{
+									"key": "Date",
+									"value": "Thu, 13 Nov 2025 15:14:49 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"type\": \"BUY\",\n    \"totalAmount\": 1000,\n    \"allocations\": [\n        {\n            \"symbol\": \"AAPL\",\n            \"weight\": 50,\n            \"amount\": 500,\n            \"quantity\": 3.333,\n            \"price\": 150\n        },\n        {\n            \"symbol\": \"TSLA\",\n            \"weight\": 50,\n            \"amount\": 500,\n            \"quantity\": 2.5,\n            \"price\": 200\n        }\n    ],\n    \"executionTime\": \"2025-11-13T15:14:49.460Z\",\n    \"status\": \"PENDING\"\n}"
+						}
+					]
+				},
+				{
+					"name": "Order Execute - Provider Price",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"type\": \"SELL\",\n    \"totalAmount\": 1000,\n    \"portfolio\": [\n        {\n            \"symbol\": \"AAPL\",\n            \"weight\": 50,\n            \"price\": 150\n        },\n        {\n            \"symbol\": \"TSLA\",\n            \"weight\": 50,\n            \"price\": 200\n        }\n    ]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/orders/",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"orders",
+								""
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "Success Request",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"type\": \"SELL\",\n    \"totalAmount\": 1000,\n    \"portfolio\": [\n        {\n            \"symbol\": \"AAPL\",\n            \"weight\": 50,\n            \"price\": 150\n        },\n        {\n            \"symbol\": \"TSLA\",\n            \"weight\": 50,\n            \"price\": 200\n        }\n    ]\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseURL}}/orders/",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"orders",
+										""
+									]
+								}
+							},
+							"status": "Created",
+							"code": 201,
+							"_postman_previewlanguage": "Text",
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "X-Request-ID",
+									"value": "8a46b46a-cdf7-4db0-84bb-0b2e856d9cf1"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "389"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"185-qcoev23MGMI0nKftTLwXF0yTEtU\""
+								},
+								{
+									"key": "Date",
+									"value": "Thu, 13 Nov 2025 15:15:52 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"id\": \"c786268f-85e4-432a-9880-472581de9549\",\n    \"type\": \"SELL\",\n    \"totalAmount\": 1000,\n    \"allocations\": [\n        {\n            \"symbol\": \"AAPL\",\n            \"weight\": 50,\n            \"amount\": 500,\n            \"quantity\": 3.333,\n            \"price\": 150\n        },\n        {\n            \"symbol\": \"TSLA\",\n            \"weight\": 50,\n            \"amount\": 500,\n            \"quantity\": 2.5,\n            \"price\": 200\n        }\n    ],\n    \"executionTime\": \"2025-11-13T15:15:52.671Z\",\n    \"status\": \"EXECUTED\",\n    \"createdAt\": \"2025-11-13T15:15:52.671Z\",\n    \"requestId\": \"8a46b46a-cdf7-4db0-84bb-0b2e856d9cf1\"\n}"
+						}
+					]
+				},
+				{
+					"name": "Order History",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/orders?page=1&limit=20",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"orders"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "limit",
+									"value": "20"
+								}
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "Success Request 1",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseURL}}/orders?page=1&limit=20",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"orders"
+									],
+									"query": [
+										{
+											"key": "page",
+											"value": "1"
+										},
+										{
+											"key": "limit",
+											"value": "20"
+										}
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "Text",
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "X-Request-ID",
+									"value": "4b85446c-1541-461e-be9d-0dfd5aa1d5a1"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "842"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"34a-elVO9lPvK88SGWV64Eve6Pf8j70\""
+								},
+								{
+									"key": "Date",
+									"value": "Thu, 13 Nov 2025 15:16:14 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"data\": [\n        {\n            \"id\": \"585d97a9-35cd-486c-8232-ae1f0f04f6e4\",\n            \"type\": \"BUY\",\n            \"totalAmount\": 10000,\n            \"allocations\": [\n                {\n                    \"symbol\": \"AAPL\",\n                    \"weight\": 30,\n                    \"amount\": 3000,\n                    \"quantity\": 30,\n                    \"price\": 100\n                },\n                {\n                    \"symbol\": \"TSLA\",\n                    \"weight\": 70,\n                    \"amount\": 7000,\n                    \"quantity\": 70,\n                    \"price\": 100\n                }\n            ],\n            \"executionTime\": \"2025-11-13T15:13:17.612Z\",\n            \"status\": \"EXECUTED\",\n            \"createdAt\": \"2025-11-13T15:13:17.612Z\",\n            \"requestId\": \"bfe13a04-9e31-42d0-b6b1-5edbf380b1c3\"\n        },\n        {\n            \"id\": \"c786268f-85e4-432a-9880-472581de9549\",\n            \"type\": \"SELL\",\n            \"totalAmount\": 1000,\n            \"allocations\": [\n                {\n                    \"symbol\": \"AAPL\",\n                    \"weight\": 50,\n                    \"amount\": 500,\n                    \"quantity\": 3.333,\n                    \"price\": 150\n                },\n                {\n                    \"symbol\": \"TSLA\",\n                    \"weight\": 50,\n                    \"amount\": 500,\n                    \"quantity\": 2.5,\n                    \"price\": 200\n                }\n            ],\n            \"executionTime\": \"2025-11-13T15:15:52.671Z\",\n            \"status\": \"EXECUTED\",\n            \"createdAt\": \"2025-11-13T15:15:52.671Z\",\n            \"requestId\": \"8a46b46a-cdf7-4db0-84bb-0b2e856d9cf1\"\n        }\n    ],\n    \"meta\": {\n        \"page\": 1,\n        \"limit\": 20,\n        \"total\": 2,\n        \"totalPages\": 1\n    }\n}"
+						},
+						{
+							"name": "Success Request 2",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:3000/orders?page=1&limit=20",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "3000",
+									"path": [
+										"orders"
+									],
+									"query": [
+										{
+											"key": "page",
+											"value": "1"
+										},
+										{
+											"key": "limit",
+											"value": "20"
+										}
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "Text",
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "X-Request-ID",
+									"value": "2486239b-7f08-4fcb-a5de-c6b3db028c9e"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "2396"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"95c-C/SJ2vwEwPHtvJ81RySD63Mb1lE\""
+								},
+								{
+									"key": "Date",
+									"value": "Thu, 13 Nov 2025 03:30:24 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"data\": [\n        {\n            \"id\": \"ba5bd3e7-9e0c-4748-9906-fa3b3b372ec3\",\n            \"type\": \"BUY\",\n            \"totalAmount\": 100,\n            \"allocations\": [\n                {\n                    \"symbol\": \"AAPL\",\n                    \"weight\": 60,\n                    \"amount\": 60,\n                    \"quantity\": 0.6,\n                    \"price\": 100\n                },\n                {\n                    \"symbol\": \"TSLA\",\n                    \"weight\": 40,\n                    \"amount\": 40,\n                    \"quantity\": 0.4,\n                    \"price\": 100\n                }\n            ],\n            \"executionTime\": \"2025-11-13T14:30:00.000Z\",\n            \"status\": \"SCHEDULED\",\n            \"createdAt\": \"2025-11-13T03:29:50.164Z\",\n            \"requestId\": \"28d7ee53-b953-4ff4-8ca7-da6ff5e255c4\"\n        },\n        {\n            \"id\": \"5bdb6965-90b8-48ab-bd77-989c3e66ceaf\",\n            \"type\": \"BUY\",\n            \"totalAmount\": 100,\n            \"allocations\": [\n                {\n                    \"symbol\": \"AAPL\",\n                    \"weight\": 60,\n                    \"amount\": 60,\n                    \"quantity\": 0.6,\n                    \"price\": 100\n                },\n                {\n                    \"symbol\": \"TSLA\",\n                    \"weight\": 40,\n                    \"amount\": 40,\n                    \"quantity\": 0.4,\n                    \"price\": 100\n                }\n            ],\n            \"executionTime\": \"2025-11-13T14:30:00.000Z\",\n            \"status\": \"SCHEDULED\",\n            \"createdAt\": \"2025-11-13T03:29:51.950Z\",\n            \"requestId\": \"dfa28174-b751-4334-8835-d6ed6cd4a22b\"\n        },\n        {\n            \"id\": \"91e77386-97d0-4b22-b8a7-7bb78cbbf313\",\n            \"type\": \"BUY\",\n            \"totalAmount\": 1000,\n            \"allocations\": [\n                {\n                    \"symbol\": \"AAPL\",\n                    \"weight\": 50,\n                    \"amount\": 500,\n                    \"quantity\": 3.333,\n                    \"price\": 150\n                },\n                {\n                    \"symbol\": \"TSLA\",\n                    \"weight\": 50,\n                    \"amount\": 500,\n                    \"quantity\": 2.5,\n                    \"price\": 200\n                }\n            ],\n            \"executionTime\": \"2025-11-13T14:30:00.000Z\",\n            \"status\": \"SCHEDULED\",\n            \"createdAt\": \"2025-11-13T03:29:56.818Z\",\n            \"requestId\": \"4e93fbf1-6c8b-4310-b8e4-369bb999bc2e\"\n        },\n        {\n            \"id\": \"992667d8-711b-470b-b20c-2a4e13e7e620\",\n            \"type\": \"SELL\",\n            \"totalAmount\": 1000,\n            \"allocations\": [\n                {\n                    \"symbol\": \"AAPL\",\n                    \"weight\": 50,\n                    \"amount\": 500,\n                    \"quantity\": 3.333,\n                    \"price\": 150\n                },\n                {\n                    \"symbol\": \"TSLA\",\n                    \"weight\": 50,\n                    \"amount\": 500,\n                    \"quantity\": 2.5,\n                    \"price\": 200\n                }\n            ],\n            \"executionTime\": \"2025-11-13T14:30:00.000Z\",\n            \"status\": \"SCHEDULED\",\n            \"createdAt\": \"2025-11-13T03:30:05.993Z\",\n            \"requestId\": \"9cc01715-3d41-45b7-ae20-61d1951e867a\"\n        },\n        {\n            \"id\": \"bd7a858e-3f31-4c27-a50a-afeba295a0f3\",\n            \"type\": \"BUY\",\n            \"totalAmount\": 1000,\n            \"allocations\": [\n                {\n                    \"symbol\": \"AAPL\",\n                    \"weight\": 50,\n                    \"amount\": 500,\n                    \"quantity\": 3.333,\n                    \"price\": 150\n                },\n                {\n                    \"symbol\": \"TSLA\",\n                    \"weight\": 50,\n                    \"amount\": 500,\n                    \"quantity\": 2.5,\n                    \"price\": 200\n                }\n            ],\n            \"executionTime\": \"2025-11-13T14:30:00.000Z\",\n            \"status\": \"SCHEDULED\",\n            \"createdAt\": \"2025-11-13T03:30:10.921Z\",\n            \"requestId\": \"2205f059-2a22-4f70-8d36-4d53b8c329b2\"\n        },\n        {\n            \"id\": \"2f87d08a-be68-49a7-8268-db10895249b0\",\n            \"type\": \"SELL\",\n            \"totalAmount\": 1000,\n            \"allocations\": [\n                {\n                    \"symbol\": \"AAPL\",\n                    \"weight\": 50,\n                    \"amount\": 500,\n                    \"quantity\": 3.333,\n                    \"price\": 150\n                },\n                {\n                    \"symbol\": \"TSLA\",\n                    \"weight\": 50,\n                    \"amount\": 500,\n                    \"quantity\": 2.5,\n                    \"price\": 200\n                }\n            ],\n            \"executionTime\": \"2025-11-13T14:30:00.000Z\",\n            \"status\": \"SCHEDULED\",\n            \"createdAt\": \"2025-11-13T03:30:13.990Z\",\n            \"requestId\": \"66015615-c278-4b8e-a636-b6a126ad524f\"\n        }\n    ],\n    \"meta\": {\n        \"page\": 1,\n        \"limit\": 20,\n        \"total\": 6,\n        \"totalPages\": 1\n    }\n}"
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Health",
+			"item": [
+				{
+					"name": "Success Request",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/health",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"health"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "baseURL",
+			"value": "http://localhost:3000"
+		}
+	]
+}
